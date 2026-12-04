@@ -4,7 +4,7 @@
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| Do first | weekend (evening cut) | 2p hotseat, then PeerJS | Vanilla JS, DOM grid, pieces as JSON | Chess, Shogi, Chess variants (Omega, Ultima) |
+| Active | weekend (evening cut) | 2p hotseat, then PeerJS | Vanilla JS, DOM grid, pieces as JSON | Chess, Shogi, Chess variants (Omega, Ultima) |
 
 **Kill if:** two players draft, play 3 games, and the same 3 pieces win every time, even after one balance pass.
 
@@ -101,14 +101,14 @@ Hover any piece → **full info card** (the Masterfile asks for complete informa
 
 | Issue | Status |
 |---|---|
-| MVP | Do first |
-| Pieces batch 1 (next 4 of the 42) | Do first |
-| Danger overlay | Next |
-| Archess units: Martyr, Imposter, Vampire, Bard | Next |
-| AI opponent (random → greedy → 2-ply) | Next |
-| PeerJS online match | Next |
-| Tarot major arcana variant (6x6) | Later |
-| Demon's mirror board | Later (breaks everything) |
+| MVP | Active |
+| Pieces batch 1 (next 4 of the 42) | Active |
+| Danger overlay | Pending |
+| Archess units: Martyr, Imposter, Vampire, Bard | Pending |
+| AI opponent (random → greedy → 2-ply) | Pending |
+| PeerJS online match | Pending |
+| Tarot major arcana variant (6x6) | Not planned |
+| Demon's mirror board | Not planned (breaks everything) |
 
 ## 7. Inspiration
 
