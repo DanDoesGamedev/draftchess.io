@@ -1,7 +1,7 @@
 {
-  "title": "New Game",
-  "tag": "Genre · browser",
-  "detail": "One sentence that sells the game on the hub card.",
+  "title": "Draft Chess",
+  "tag": "Chess variant · 2p",
+  "detail": "Chess with no pawns. Draft 9 oddball pieces, elect a leader, capture theirs.",
   "status": "wip",
   "order": 100
 }

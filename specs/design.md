@@ -1,12 +1,12 @@
-# GAME NAME — Design
+# Draft Chess — Design
 
-> **One line:** what the player does, and why it's fun.
+> **One line:** Chess with no pawns. Each player drafts 9 oddball piece types from a pool of 42, elects a leader and a deputy, and the game ends when a leader falls.
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| wip | evening / weekend | solo / hotseat / online | Vanilla JS + canvas | Game A, Game B |
+| Do first | weekend (evening cut) | 2p hotseat, then PeerJS | Vanilla JS, DOM grid, pieces as JSON | Chess, Shogi, Chess variants (Omega, Ultima) |
 
-**Kill if:** the test that tells you to stop, in one sentence.
+**Kill if:** two players draft, play 3 games, and the same 3 pieces win every time, even after one balance pass.
 
 ---
 
@@ -14,71 +14,116 @@
 
 ```mermaid
 flowchart LR
-  A[Start] --> B[Player acts] --> C[Game reacts] --> D{Win or lose?}
-  D -- no --> B
-  D -- yes --> E[Score / restart]
+  D[Draft: alternate picks] --> P[Place: 4 front, 3 back, leader + deputy]
+  P --> T[Turn: move, capture, or promote deputy]
+  T --> C{Leader captured?}
+  C -- no --> T
+  C -- yes --> W[Winner]
+  W --> D
 ```
 
-- **Hook:** the one rule that makes this different
-- **Fail state:** how you lose
-- **Win state:** how you win
+- **Hook:** the draft *is* the strategy. Two games never start the same.
+- **Fail state:** your leader is captured.
+- **Last-ditch move:** instead of moving, **promote your deputy** to leader. The old leader loses its enhanced abilities.
 
 ## 2. Rules
 
-### Turn / frame
-- Bullet per rule. Short.
+### Board and setup (from the Masterfile)
+- **8x8**, no pawns.
+- Draft **9 different piece types**.
+  - **4** go on the front row, edge inward, mirrored → you get **2 of each** (one per side).
+  - **3** go on the back row, edge inward, mirrored → 2 of each.
+  - **2** fill the two middle back squares as **leader** and **deputy**. One of each, **enhanced**.
+
+```mermaid
+flowchart TB
+  subgraph Back row
+    b1[B1] --- b2[B2] --- b3[B3] --- L[LEADER] --- Dp[DEPUTY] --- b3m[B3] --- b2m[B2] --- b1m[B1]
+  end
+  subgraph Front row
+    f1[F1] --- f2[F2] --- f3[F3] --- f4[F4] --- f4m[F4] --- f3m[F3] --- f2m[F2] --- f1m[F1]
+  end
+```
+
+### Draft order
+- Snake draft (A, B, B, A, A...) so first pick isn't a free advantage. Log in decisions after testing.
+
+### A turn
+- Move a piece, capture with it, use its ability, **or** promote your deputy.
 
 ### Edge cases
-- What happens when two rules collide
+- Abilities that react (Martyr, Hanged Man, Duelist) resolve **before** the capture completes.
+- Two reactions on one capture → defender's first, then board order.
 
 ## 3. Content as data
 
-Everything the player meets is a row in `data/*.json`. Logic reads rows; it never hard-codes them.
-
 | File | One row is | Key fields |
 |---|---|---|
-| `data/things.json` | one thing | `id`, `name`, ... |
+| `data/pieces.json` | a piece type | `id`, `name`, `move`, `capture`, `ability`, `enhanced`, `tags` |
+| `data/variants.json` | a rule set | `id`, `board`, `draft_size`, `pool[]` |
+
+Moves are **vectors + range**. The `ability` field names a hook function; most pieces need **no new code**.
 
 ```json
-{ "id": "example", "name": "Example" }
+{ "id": "lancer", "name": "Lancer",
+  "move":    { "dirs": "cardinal", "range": 3 },
+  "capture": { "dirs": "cardinal", "range": 2, "needs_clear": true },
+  "ability": null,
+  "enhanced": { "move": { "range": 4 } } }
 ```
 
 ### Tunables (`data/tunables.json`)
 
-| Key | Meaning | Start value |
+| Key | Meaning | Start |
 |---|---|---|
-| `example_speed` | how fast things move | 1.0 |
+| `board_size` | squares per side | 8 |
+| `draft_size` | types each player drafts | 9 |
+| `show_danger` | danger overlay on by default | true |
 
 ## 4. Screens
 
 ```mermaid
 flowchart LR
-  T[Title] --> P[Play] --> R[Result] --> T
+  T[Title] --> D[Draft] --> P[Placement] --> G[Game] --> R[Result] --> D
 ```
+
+Hover any piece → **full info card** (the Masterfile asks for complete information on hover).
 
 ## 5. MVP (first build)
 
-- [ ] Smallest playable thing
-- [ ] ...
+- [ ] 8x8 board, click to move, legal-move highlights
+- [ ] 10 pieces: Mage, Lancer, Brute, Cleric, Spy, Archer, Grappler, Drunk, Saboteur, Trapper
+- [ ] Draft screen: alternate picks, auto-placement 4/3/leader+deputy
+- [ ] Deputy promotion
+- [ ] Hotseat only; capturing the leader wins
 
 ## 6. Roadmap
 
-One issue = one thing. Order is a suggestion.
-
-| # | Issue | Status |
-|---|---|---|
-| | MVP | Do first |
+| Issue | Status |
+|---|---|
+| MVP | Do first |
+| Pieces batch 1 (next 4 of the 42) | Do first |
+| Danger overlay | Next |
+| Archess units: Martyr, Imposter, Vampire, Bard | Next |
+| AI opponent (random → greedy → 2-ply) | Next |
+| PeerJS online match | Next |
+| Tarot major arcana variant (6x6) | Later |
+| Demon's mirror board | Later (breaks everything) |
 
 ## 7. Inspiration
 
-From the source notes (brain `projects/gamedev/`). Short quotes only.
-
-- **Note:** `note.md` — what it adds
-- **Prior art:** games that do something similar, and what to take or avoid
+- **Masterfile › Chess 2 / DRAFT CHESS:** setup rules, all **42 pieces** written out (Mage → Trickster), deputy promotion, danger overlays, "complete information on hover", and a colour-capture idea (red can only take red).
+- **Masterfile › Archess:** 6x6, pick 6 unique pieces, Tarot major arcana pieces (Magician, Hierophant, Lovers, Wheel of Fortune, Justice, Hanged Man, Devil, Tower) → variant.
+- **`archess_unit_ideas.md`:** Martyr, Imposter, Demon (mirror board), Vampire, Bard.
+- **`bullet_chess_heroes.md`:** VIP loss condition, fatigue, hero units. Optional HP layer (weak 1, elite 2, leader 3) is in the Masterfile too → **not MVP**.
+- **Prior art:** Chess 2: The Sequel (armies + duels), Shogi (drops), Omega/Ultima chess (odd pieces), Chesscraft (custom pieces).
 
 ## 8. Open questions
 
-- [ ] Question → who/what decides it (playtest, Dan, data)
+- [ ] Snake draft or alternate? → playtest
+- [ ] Show the full 42 in the draft or deal a random 15? → start with random 15 so drafts vary
+- [ ] HP layer from Bullet Chess Heroes: variant or never? → after MVP
+- [ ] Colour captures: variant? → Later
 
 ---
 
