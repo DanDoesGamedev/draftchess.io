@@ -3,5 +3,6 @@
   "tag": "Chess variant · 2p",
   "detail": "Chess with no pawns. Draft 9 oddball pieces, elect a leader, capture theirs.",
   "status": "wip",
+  "version": "0.2",
   "order": 100
 }
