@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Draft Chess</title>
-  <!-- Open Graph: replace draftchess.io with this repo's name; add a 1200x630 og.jpg -->
+  <!-- Open Graph: add a 1200x630 og.jpg -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dan Does Gamedev">
   <meta property="og:title" content="Draft Chess">
@@ -12,17 +12,27 @@
   <meta property="og:url" content="https://dandoesgamedev.github.io/draftchess.io/">
   <meta property="og:image" content="https://dandoesgamedev.github.io/draftchess.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    html, body { margin: 0; height: 100%; background: #070b18; color: #e6ecff; font-family: system-ui, sans-serif; }
-    canvas { display: block; width: 100%; height: 100%; }
-    .quit { position: fixed; top: 12px; left: 12px; padding: 6px 12px; border: 1px solid #22d3ee;
-            color: #22d3ee; text-decoration: none; border-radius: 6px; background: #070b18cc; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Every DDGD game keeps a Quit button back to the hub -->
-  <a class="quit" href="/">Quit</a>
-  <canvas id="game"></canvas>
+  <header class="bar">
+    <!-- Every DDGD game keeps a Quit button back to the hub -->
+    <a class="quit" href="/">Quit</a>
+    <h1>Draft Chess</h1>
+    <button id="rules-btn" class="ghost" type="button">Rules</button>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <dialog id="rules">
+    <h2>Rules</h2>
+    <ul>
+      <li>No pawns. Each player drafts <b>9 different piece types</b>, taking turns (snake order: A, B, B, A…). Both players may draft the same type.</li>
+      <li>You get <b>2 of each</b> type, except your <b>leader</b> and <b>deputy</b>, who are single and <b>enhanced</b>.</li>
+      <li>On your turn: move, capture, use an ability, <b>or promote your deputy</b> to leader (your old leader loses its enhancement).</li>
+      <li><b>Capture the enemy leader to win.</b> A player with no legal action loses.</li>
+      <li>Tap a piece to see what it does. Dots = move, red ring = capture, green ring = ability.</li>
+    </ul>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
   <script type="module" src="game.js"></script>
 </body>
 </html>

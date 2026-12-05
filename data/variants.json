@@ -1,0 +1,13 @@
+[
+  {
+    "id": "standard",
+    "name": "Draft Chess",
+    "board": 8,
+    "draft_size": 9,
+    "front": 4,
+    "back": 3,
+    "draft_order": "snake",
+    "shared_pool": true,
+    "pool": ["mage", "lancer", "brute", "cleric", "spy", "archer", "grappler", "drunk", "saboteur", "trapper"]
+  }
+]

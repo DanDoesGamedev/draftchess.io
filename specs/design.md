@@ -91,17 +91,17 @@ Hover any piece → **full info card** (the Masterfile asks for complete informa
 
 ## 5. MVP (first build)
 
-- [ ] 8x8 board, click to move, legal-move highlights
-- [ ] 10 pieces: Mage, Lancer, Brute, Cleric, Spy, Archer, Grappler, Drunk, Saboteur, Trapper
-- [ ] Draft screen: alternate picks, auto-placement 4/3/leader+deputy
-- [ ] Deputy promotion
-- [ ] Hotseat only; capturing the leader wins
+- [x] 8x8 board, click to move, legal-move highlights
+- [x] 10 pieces: Mage, Lancer, Brute, Cleric, Spy, Archer, Grappler, Drunk, Saboteur, Trapper
+- [x] Draft screen: snake picks, shared pool, auto-placement 4/3/leader+deputy with swap
+- [x] Deputy promotion
+- [x] Hotseat only; capturing the leader wins
 
 ## 6. Roadmap
 
 | Issue | Status |
 |---|---|
-| MVP | Active |
+| MVP | Done (2026-12-05) |
 | Pieces batch 1 (next 4 of the 42) | Active |
 | Danger overlay | Pending |
 | Archess units: Martyr, Imposter, Vampire, Bard | Pending |
@@ -120,11 +120,11 @@ Hover any piece → **full info card** (the Masterfile asks for complete informa
 
 ## 8. Open questions
 
-- [ ] Snake draft or alternate? → playtest
+- [x] Snake draft or alternate? → snake (decisions 2026-12-05)
 - [ ] Show the full 42 in the draft or deal a random 15? → start with random 15 so drafts vary
 - [ ] HP layer from Bullet Chess Heroes: variant or never? → after MVP
 - [ ] Colour captures: variant? → Later
 
 ---
 
-Decisions go in [`decisions.md`](decisions.md) (append-only).
+Decisions go in [`decisions.md`](decisions.md) (append-only). Piece rules: [`pieces-source.md`](pieces-source.md).

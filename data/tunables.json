@@ -1,4 +1,14 @@
 {
   "background": "#070b18",
-  "accent": "#22d3ee"
+  "accent": "#22d3ee",
+  "variant": "standard",
+  "show_danger": true,
+  "player_colours": ["#22d3ee", "#f59e0b"],
+  "player_names": ["Cyan", "Amber"],
+  "square_light": "#16203a",
+  "square_dark": "#0e1528",
+  "highlight_move": "#22d3ee",
+  "highlight_capture": "#f43f5e",
+  "highlight_special": "#a3e635",
+  "board_max_px": 640
 }

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mage", "name": "Mage", "glyph": "Mg",
+    "text": "Swaps places with any of your pieces. Cannot move or capture.",
+    "move": null, "capture": null,
+    "ability": "mage_swap",
+    "enhanced": {
+      "text": "Leader/deputy: can also move 1 square in any direction (no capture).",
+      "move": { "dirs": "omni", "range": 1 }
+    },
+    "tags": ["support"]
+  },
+  {
+    "id": "lancer", "name": "Lancer", "glyph": "Ln",
+    "text": "Moves up to 3 squares in a straight line. Captures up to 2 squares away in a straight line if nothing is in between.",
+    "move": { "dirs": "cardinal", "range": 3 },
+    "capture": { "dirs": "cardinal", "range": 2 },
+    "ability": null,
+    "enhanced": {
+      "text": "Leader/deputy: moves up to 4.",
+      "move": { "range": 4 }
+    },
+    "tags": ["attacker"]
+  },
+  {
+    "id": "brute", "name": "Brute", "glyph": "Br",
+    "text": "Moves any distance in a straight line. Charges into the first enemy in its path and pushes it back 1 square (if that square is free). Cannot capture.",
+    "move": { "dirs": "cardinal", "range": null },
+    "capture": null,
+    "ability": "brute_push",
+    "enhanced": {
+      "text": "Leader/deputy: also moves and charges diagonally.",
+      "move": { "dirs": "omni" }
+    },
+    "tags": ["control"]
+  },
+  {
+    "id": "cleric", "name": "Cleric", "glyph": "Cl",
+    "text": "Moves up to 2 squares diagonally. Captures 1 square in a straight line.",
+    "move": { "dirs": "diagonal", "range": 2 },
+    "capture": { "dirs": "cardinal", "range": 1 },
+    "ability": null,
+    "enhanced": {
+      "text": "Leader/deputy: captures 1 square in any direction.",
+      "capture": { "dirs": "omni" }
+    },
+    "tags": ["attacker"]
+  },
+  {
+    "id": "spy", "name": "Spy", "glyph": "Sp",
+    "text": "Swaps places with any enemy piece, and is captured doing it. Cannot move or capture otherwise.",
+    "move": null, "capture": null,
+    "ability": "spy_swap",
+    "enhanced": {
+      "text": "Leader/deputy: survives the swap.",
+      "spy_survives": true
+    },
+    "tags": ["control"]
+  },
+  {
+    "id": "archer", "name": "Archer", "glyph": "Ar",
+    "text": "Moves 1 square in a straight line. Shoots a piece exactly 2 squares away in any direction (over anything) and stays where it is.",
+    "move": { "dirs": "cardinal", "range": 1 },
+    "capture": { "dirs": "omni", "min": 2, "range": 2, "jump": true, "stay": true },
+    "ability": null,
+    "enhanced": {
+      "text": "Leader/deputy: moves 1 square in any direction.",
+      "move": { "dirs": "omni" }
+    },
+    "tags": ["ranged"]
+  },
+  {
+    "id": "grappler", "name": "Grappler", "glyph": "Gr",
+    "text": "Moves (or captures) up to 2 squares in a straight line. Then may pull an enemy 2 squares away in a straight line next to itself.",
+    "move": { "dirs": "cardinal", "range": 2 },
+    "capture": { "dirs": "cardinal", "range": 2 },
+    "ability": "grappler_pull",
+    "enhanced": {
+      "text": "Leader/deputy: moves and captures up to 3.",
+      "move": { "range": 3 },
+      "capture": { "range": 3 }
+    },
+    "tags": ["control"]
+  },
+  {
+    "id": "drunk", "name": "Drunk", "glyph": "Dr",
+    "text": "Moves (or captures) 1 square, in the same direction as the last straight move anyone made. After it moves it cannot be captured until your next turn (not as leader or deputy).",
+    "move": null, "capture": null,
+    "ability": "drunk",
+    "enhanced": {
+      "text": "Leader/deputy: may also go the opposite way. Never immune.",
+      "drunk_reverse": true
+    },
+    "tags": ["chaos"]
+  },
+  {
+    "id": "saboteur", "name": "Saboteur", "glyph": "Sb",
+    "text": "Moves or captures 1 square in a straight line. On the turn after it moves, enemies in its row or column cannot move (unless they are the only moves left).",
+    "move": { "dirs": "cardinal", "range": 1 },
+    "capture": { "dirs": "cardinal", "range": 1 },
+    "ability": "saboteur_jam",
+    "enhanced": {
+      "text": "Leader/deputy: moves and captures 1 square in any direction.",
+      "move": { "dirs": "omni" },
+      "capture": { "dirs": "omni" }
+    },
+    "tags": ["control"]
+  },
+  {
+    "id": "trapper", "name": "Trapper", "glyph": "Tr",
+    "text": "Moves (or captures) up to 2 squares in a straight line or 1 diagonally. Enemies next to a trapper cannot move away.",
+    "move": [{ "dirs": "cardinal", "range": 2 }, { "dirs": "diagonal", "range": 1 }],
+    "capture": [{ "dirs": "cardinal", "range": 2 }, { "dirs": "diagonal", "range": 1 }],
+    "ability": "trapper_pin",
+    "enhanced": {
+      "text": "Leader/deputy: up to 3 in a straight line.",
+      "move": [{ "dirs": "cardinal", "range": 3 }, { "dirs": "diagonal", "range": 1 }],
+      "capture": [{ "dirs": "cardinal", "range": 3 }, { "dirs": "diagonal", "range": 1 }]
+    },
+    "tags": ["control"]
+  }
+]
