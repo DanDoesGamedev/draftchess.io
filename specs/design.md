@@ -4,7 +4,7 @@
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| Active | weekend (evening cut) | 2p hotseat, then PeerJS | Vanilla JS, DOM grid, pieces as JSON | Chess, Shogi, Chess variants (Omega, Ultima) |
+| Live (hub carousel, 2026-12-05) | weekend (evening cut) | 2p hotseat, then PeerJS | Vanilla JS, DOM grid, pieces as JSON | Chess, Shogi, Chess variants (Omega, Ultima) |
 
 **Kill if:** two players draft, play 3 games, and the same 3 pieces win every time, even after one balance pass.
 
