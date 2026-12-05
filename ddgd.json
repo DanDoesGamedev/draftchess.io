@@ -2,7 +2,136 @@
   "title": "Draft Chess",
   "tag": "Chess variant · 2p",
   "detail": "Chess with no pawns. Draft 9 oddball pieces, elect a leader, capture theirs.",
-  "status": "wip",
-  "version": "0.2",
-  "order": 100
+  "status": "live",
+  "version": "1.0",
+  "order": 100,
+  "shots": {
+    "steps": [
+      {
+        "text": "Start draft"
+      },
+      {
+        "click": "[aria-label=\"Pick Archer\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Cleric\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Grappler\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Lancer\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Grappler\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Spy\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Lancer\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Cleric\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Brute\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Trapper\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Archer\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Saboteur\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Trapper\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Saboteur\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Brute\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Drunk\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Mage\"]"
+      },
+      {
+        "click": "[aria-label=\"Pick Drunk\"]"
+      },
+      {
+        "text": "Done, pass to"
+      },
+      {
+        "text": "Start game"
+      },
+      {
+        "wait": 300
+      },
+      {
+        "click": ".sq.can-act"
+      },
+      {
+        "wait": 250
+      },
+      {
+        "click": ".sq:has(.mark)"
+      },
+      {
+        "wait": 250
+      },
+      {
+        "click": ".sq.can-act"
+      },
+      {
+        "wait": 250
+      },
+      {
+        "click": ".sq:has(.mark)"
+      },
+      {
+        "wait": 250
+      },
+      {
+        "click": ".sq.can-act"
+      },
+      {
+        "wait": 250
+      },
+      {
+        "click": ".sq:has(.mark)"
+      },
+      {
+        "wait": 250
+      },
+      {
+        "click": ".sq.can-act"
+      },
+      {
+        "wait": 400
+      }
+    ],
+    "between": [
+      {
+        "click": ".sq:has(.mark)"
+      },
+      {
+        "wait": 300
+      },
+      {
+        "click": ".sq.can-act"
+      },
+      {
+        "wait": 300
+      }
+    ],
+    "count": 3,
+    "every": 600,
+    "clip": "#app"
+  }
 }

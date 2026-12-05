@@ -163,7 +163,7 @@ function gameScreen() {
     for (let x = 0; x < g.size; x++) {
       const p = E.at(g, x, y);
       const key = x + ',' + y;
-      const cls = ['sq', (x + y) % 2 ? '' : 'light', lastSq.has(key) ? 'last' : '', ui.sel && ui.sel.join(',') === key ? `sel p${g.turn}` : ''].join(' ');
+      const cls = ['sq', (x + y) % 2 ? '' : 'light', lastSq.has(key) ? 'last' : '', movable.has(key) ? 'can-act' : '', ui.sel && ui.sel.join(',') === key ? `sel p${g.turn}` : ''].join(' ');
       const kids = [];
       if (x === 0) kids.push(h('span', { class: 'coord' }, g.size - y));
       if (p) {
