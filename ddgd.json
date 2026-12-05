@@ -2,7 +2,7 @@
   "title": "Draft Chess",
   "tag": "Chess variant · 2p",
   "detail": "Chess with no pawns. Draft 9 oddball pieces, elect a leader, capture theirs.",
-  "status": "live",
+  "status": "wip",
   "version": "1.0",
   "order": 100,
   "shots": {

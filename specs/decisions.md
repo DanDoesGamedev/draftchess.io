@@ -24,3 +24,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-05 | UI is DOM grid + CSS; colours set from `tunables.json` at runtime. Tested at 1280×800 and 390×844 touch: no sideways scroll, 46px squares on phone. Hover info is desktop-only; on phone, tap any piece for the same card | CLAUDE.md mobile rule | |
 | 2026-12-05 | `version: "0.2"` in `ddgd.json`; hub `/ddgd-version.js` shows tiny "Title v0.2" bottom-right while playing. Checked at 1440×900 and 390×844 touch: no sideways scroll, no overlap | Dan: version every game. Rule: live 1.0, wip/with repo 0.2, other 0.1 | |
 | 2026-12-05 | Status `live` (hub carousel) with a `shots` block: fixed draft, then one move per frame | MVP playable; hub needs live + shots for carousel frames | |
+| 2026-12-05 | Back to `wip` (off the carousel). `shots` block kept for when it returns | Dan: broken on mobile; dislikes balance and gameplay | 2026-12-05 go-live |
